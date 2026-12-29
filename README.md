@@ -4,9 +4,17 @@ A working first draft of an event management app with separate customer and vend
 
 ## Stack
 Plain HTML, CSS and JavaScript with no build step, so any later stage can pick it up as is.
-Data is kept in the browser's localStorage under the key `utsav-store-v1`. There is no server yet.
+
+The same code runs in two ways:
+- **Hosted site (GitHub Pages) with Supabase:** `config.js` names the Supabase project, `index.html` then loads supabase-js 2.120.1 and `backend.js`, and all data is saved in the database. Sharing, messages and agreement ticks reach other people on any device; the page checks for their changes every 20 seconds.
+- **Browser-only (claude.ai preview, tests):** without `config.js`, data is kept in localStorage under the key `utsav-store-v1`.
+
+Supabase project: `stateless-apps` (tables prefixed `utsav_`, photos in the `utsav-photos` storage bucket). See `supabase/schema.sql`.
+
+- `backend.js`: Supabase login, loading everything the person can see, and saving only the rows that changed
 
 - `index.html`: page shell, fonts, city list
+- `config.js`: Supabase URL and publishable key (public by design; row level security protects the data)
 - `styles.css`: all styling (maroon and marigold theme, light and dark)
 - `data.js`: service categories, event types with suggested sub-events, and the made-up sample vendors
 - `app.js`: state, sample data seeding, views, actions and form handling
@@ -35,9 +43,10 @@ Data is kept in the browser's localStorage under the key `utsav-store-v1`. There
 - Sharing: one vendor's details with a helper (view or edit), or the whole event (view or manage). View-only people can't change anything. Copy as text gives a summary to paste into WhatsApp or email.
 
 ## Known gaps for the next stage
-- Real backend and accounts (data is per browser, passwords use a demo-only hash)
-- Vendors and customers on different devices can't see each other's data yet, and sharing only reaches accounts made in the same browser
 - Invite emails or links for shared access, and notifications for new messages
+- Live updates (the hosted page checks every 20 seconds) and edits by two people on the same field at once (the last save wins)
+- New sign-ups need email confirmation or "Confirm email" turned off in Supabase Auth; Supabase's built-in mailer only sends to the project team
+- Demo accounts are shared by anyone who opens the site
 - Messaging or enquiries between customer and vendor, quotes and bookings
 - Map or distance-based "near me" search, reviews, availability calendars
 - Guest invitations and RSVP links, payments and budget tracking per payment

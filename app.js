@@ -8,7 +8,9 @@
 
   // ---------- helpers ----------
   const $ = s => document.querySelector(s);
-  const uid = p => p + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+  // The hosted site sets this up (backend.js); on claude.ai and in tests it stays null and data lives in the browser.
+  const R = window.UTSAV_REMOTE || null;
+  const uid = p => (window.crypto?.randomUUID ? crypto.randomUUID() : p + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4));
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Demo-only password hash. This draft keeps accounts in the browser; a real backend replaces this.
   const hash = s => { let h = 2166136261; for (const ch of 'utsav:' + s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
@@ -30,7 +32,7 @@
     return new Date(2000, 0, 1, h, m).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
   }
   const fv = (f, n) => f.elements.namedItem(n)?.value ?? '';
-  const okImg = s => typeof s === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,/.test(s);
+  const okImg = s => typeof s === 'string' && (/^data:image\/(png|jpe?g|webp|gif);base64,/.test(s) || (!!R && s.startsWith(R.photoBase) && !/["'<>\s]/.test(s)));
 
   // ---------- data ----------
   const newSection = (title, cat = null, kind = 'plan') => ({ id: uid('sec'), title, cat, kind, status: 'todo', budget: 0, notes: '', items: [], vendors: [], guests: [], expected: 0 });
@@ -146,6 +148,7 @@
     return d;
   }
   function persist() {
+    if (R) { if (me) R.queueSave(db); return true; }
     if (!canSave) return false;
     try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
     catch (e) {
@@ -157,8 +160,8 @@
   const sessionSet = id => { try { id ? localStorage.setItem(SESSION, id) : localStorage.removeItem(SESSION); } catch {} };
 
   let db = null;
-  db = load();
-  let me = db.users.find(u => u.id === sessionGet()) || null;
+  db = R ? { version: 2, remote: true, users: [], vendors: [], portfolios: [], events: [], shares: [] } : load();
+  let me = R ? null : db.users.find(u => u.id === sessionGet()) || null;
 
   // UI state. Kept on reload by claude.hot where the viewer offers it.
   const st = { view: 'home', role: 'customer', authMode: 'login', err: '', ev: null, sub: null, newType: 'wedding', nd: null, q: { text: '', cat: '', city: '', max: '' }, target: null, edit: null, modal: null, arr: null };
@@ -325,8 +328,9 @@
   }
   function footer() {
     return `<footer class="wrap foot">
-      <p>First draft. Your data is saved in this browser only${canSave ? '' : ', and saving is off here, so changes last until you close the page'}. The vendors and their contact details are made-up samples.</p>
-      <button class="link" data-act="askReset">Reset demo data</button>
+      ${R ? '<p>Your data is saved online, so it shows on any device you log in from. The sample vendors and their contact details are made up, and anyone can use the demo logins.</p>'
+        : `<p>First draft. Your data is saved in this browser only${canSave ? '' : ', and saving is off here, so changes last until you close the page'}. The vendors and their contact details are made-up samples.</p>
+      <button class="link" data-act="askReset">Reset demo data</button>`}
     </footer>`;
   }
 
@@ -794,7 +798,7 @@
   async function addRefs(files) {
     const c = arrCtx(st.arr), acc = arrAccess(c); if (!c || !acc || acc === 'view') return;
     const list = [...files].filter(f => f.type.startsWith('image/')), room = 12 - c.v.refs.length;
-    for (const f of list.slice(0, room)) { try { c.v.refs.push({ src: await shrink(f), caption: '', by: me.name, side: acc === 'vendor' ? 'vendor' : 'customer' }); } catch { toast('One of those photos could not be read.'); } }
+    for (const f of list.slice(0, room)) { try { const src = await shrink(f); c.v.refs.push({ src: R ? await R.uploadPhoto(src) : src, caption: '', by: me.name, side: acc === 'vendor' ? 'vendor' : 'customer' }); } catch { toast('One of those photos could not be saved.'); } }
     if (list.length > room) toast('This draft holds up to 12 reference photos for each vendor.');
     persist(); render();
   }
@@ -807,7 +811,7 @@
     const what = isArr ? `${c.sub.name}, ${c.sec.title} with ${c.vd?.business || c.p.title}` : ev.name;
     const roles = isArr ? [['view', 'Can view', 'Sees the brief, photos, agreement and messages'], ['manage', 'Can edit', 'Can also fill in the brief and message the vendor']]
       : [['view', 'Can view', 'Sees every sub-event, vendor and guest list'], ['manage', 'Can manage', 'Can change anything except deleting the event']];
-    const has = email => db.users.some(u => u.email.toLowerCase() === email);
+    const has = email => R || db.users.some(u => String(u.email || '').toLowerCase() === email);
     return `<div class="sheet-head"><div><h2>Share ${esc(what)}</h2><p class="muted">${isArr ? 'For the person handling this on the day, like a cousin looking after photography. They see only this vendor\'s details, not the rest of your event.' : 'Give family or a planner access to the whole event.'}</p></div><button class="icon-btn" data-act="closeModal" aria-label="Close">×</button></div>
       <ul class="people"><li><span><b>${esc(userName(ev.customerId))}</b><small>Owner</small></span></li>
         ${list.map(x => `<li data-share="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${esc(x.email)}${has(x.email) ? '' : '. No account in this browser yet'}</small></span>
@@ -818,7 +822,7 @@
         <fieldset><legend>What they can do</legend>${roles.map(([r, l, hint], i) => `<label class="check"><input type="radio" name="role" value="${r}" ${i === 0 ? 'checked' : ''}><span><b>${esc(l)}.</b> ${esc(hint)}</span></label>`).join('')}</fieldset>
         <button class="btn primary">Give access</button>
       </form>
-      <div class="note-box"><p class="small"><b>In this draft, sharing works on this device only.</b> The person logs in to Utsav in this same browser with a customer account under that email. To send the details to someone on another phone today, copy them as text.</p>
+      <div class="note-box"><p class="small">${R ? '<b>They see it when they log in to Utsav with that email.</b> If they\'re new, send them this site\'s address and ask them to create a customer account with that email. You can also copy the details as text.' : '<b>In this draft, sharing works on this device only.</b> The person logs in to Utsav in this same browser with a customer account under that email. To send the details to someone on another phone today, copy them as text.'}</p>
         <button class="btn small" data-act="${isArr ? 'copyArr' : 'copyEv'}">Copy as text</button></div>`;
   }
   function copyModal(m) {
@@ -948,14 +952,35 @@
   function refocus(sel) { const el = document.querySelector(sel); el?.focus({ preventScroll: true }); }
 
   function login(u) { me = u; sessionSet(u.id); st.err = ''; st.target = null; st.ev = null; go('home'); }
+  // Hosted site: load everything this person can see, then show their home.
+  async function enterRemote(u, fresh = true) {
+    me = u; st.role = u.role;
+    app.innerHTML = '<p class="boot">Loading your events…</p>';
+    db = await R.loadAll(u);
+    if (fresh) { st.err = ''; st.target = null; st.ev = null; st.view = 'home'; }
+    render(); if (fresh) window.scrollTo(0, 0);
+  }
+  async function remoteLogin(email, pw) {
+    try {
+      const user = await R.signIn(email, pw);
+      const u = await R.profileFor(user);
+      if (!u) { await R.signOut(); st.err = 'That account isn\'t set up for Utsav. Create an account instead.'; return render(); }
+      if (u.role !== st.role) { await R.signOut(); st.err = `This is a ${u.role} account. Switch to "${u.role === 'vendor' ? 'I\'m a vendor' : 'I\'m planning an event'}" to log in.`; return render(); }
+      await enterRemote(u);
+    } catch (e) { st.err = /invalid/i.test(e?.message || '') ? 'That email and password don\'t match an account.' : /confirm/i.test(e?.message || '') ? 'Open the confirmation link we emailed you first, then log in.' : 'Couldn\'t log in just now. Check your connection and try again.'; render(); }
+  }
 
   // ---------- actions ----------
   const acts = {
     go: b => go(b.dataset.view),
     role: b => { st.role = b.dataset.role; st.err = ''; render(); },
     authMode: () => { st.authMode = st.authMode === 'login' ? 'signup' : 'login'; st.err = ''; render(); },
-    demo: b => { const u = db.users.find(x => x.email === (b.dataset.email || (st.role === 'customer' ? 'priya@example.com' : 'lens@example.com'))); if (u) login(u); else { st.err = 'The demo account was removed. Reset the demo data to bring it back.'; render(); } },
-    logout: () => { me = null; sessionSet(null); st.view = 'home'; st.target = null; st.edit = null; st.authMode = 'login'; render(); window.scrollTo(0, 0); },
+    demo: b => {
+      if (R) return remoteLogin(b.dataset.email || (st.role === 'customer' ? 'priya@example.com' : 'lens@example.com'), 'demo123');
+      const u = db.users.find(x => x.email === (b.dataset.email || (st.role === 'customer' ? 'priya@example.com' : 'lens@example.com'))); if (u) login(u); else { st.err = 'The demo account was removed. Reset the demo data to bring it back.'; render(); } },
+    logout: async () => {
+      if (R) { try { await R.flush(db); } catch {} await R.signOut(); db = { version: 2, remote: true, users: [], vendors: [], portfolios: [], events: [], shares: [] }; }
+      me = null; sessionSet(null); st.view = 'home'; st.target = null; st.edit = null; st.authMode = 'login'; render(); window.scrollTo(0, 0); },
     openEv: b => { st.ev = b.dataset.id; st.sub = null; go('event'); },
     pickSub: b => { st.sub = b.dataset.id; render(); },
     addSubOpen: () => openModal({ type: 'addSub' }),
@@ -1039,6 +1064,7 @@
     auth: (f, fd) => {
       const email = String(fd.get('email') || '').trim().toLowerCase(), pw = String(fd.get('password') || '');
       if (!email || !pw) { st.err = 'Enter your email and password.'; return render(); }
+      if (R && st.authMode === 'login') return remoteLogin(email, pw);
       if (st.authMode === 'login') {
         const u = db.users.find(x => x.email.toLowerCase() === email);
         if (!u || u.pass !== hash(pw)) { st.err = 'That email and password don\'t match an account here.'; return render(); }
@@ -1049,6 +1075,15 @@
       if (!name) { st.err = 'Enter your name.'; return render(); }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st.err = 'Enter a valid email address.'; return render(); }
       if (pw.length < 6) { st.err = 'Use a password of at least 6 characters.'; return render(); }
+      if (R) {
+        const meta = { role: st.role, name, city, business: String(fd.get('business') || '').trim() || name, phone: String(fd.get('phone') || '').trim() };
+        R.signUp(email, pw, meta).then(async d => {
+          if (!d.session) { st.authMode = 'login'; st.err = ''; render(); toast(`We emailed a confirmation link to ${email}. Open it, then log in here.`); return; }
+          const u = await R.profileFor(d.user);
+          if (u) { await enterRemote(u); toast(st.role === 'vendor' ? 'Welcome. Create a portfolio so customers can find you.' : 'Welcome. Start by planning your first event.'); }
+        }).catch(e => { st.err = /registered|exists/i.test(e?.message || '') ? 'An account with that email already exists. Log in instead.' : 'Couldn\'t create the account: ' + (e?.message || 'please try again') + '.'; render(); });
+        return;
+      }
       if (db.users.some(x => x.email.toLowerCase() === email)) { st.err = 'An account with that email already exists. Log in instead.'; return render(); }
       const u = { id: uid('u'), role: st.role, name, email, pass: hash(pw), city };
       db.users.push(u);
@@ -1069,7 +1104,7 @@
       const date = String(fd.get('date') || '');
       const mainName = t.subs.find(x => x[1])?.[0];
       const subs = names.map(n => newSub(n, (names.length === 1 || n === 'Wedding day' || (t.id !== 'wedding' && n === mainName)) ? date : ''));
-      const e = { id: uid('ev'), customerId: me.id, type: t.id, name, date, city: String(fd.get('city') || '').trim(), budget: Number(fd.get('budget')) || 0, subs, created: Date.now() };
+      const e = { id: uid('ev'), customerId: me.id, ownerName: me.name, type: t.id, name, date, city: String(fd.get('city') || '').trim(), budget: Number(fd.get('budget')) || 0, subs, created: Date.now() };
       db.events.push(e); persist(); st.nd = null;
       st.ev = e.id; st.sub = subs[0].id; go('event');
       toast('Event created with ' + plural(subs.length, 'sub-event', 'sub-events') + '.');
@@ -1120,8 +1155,9 @@
       if (!ev || !canEditEv(ev)) return;
       const email = String(fd.get('email') || '').trim().toLowerCase(), role = fd.get('role') === 'manage' ? 'manage' : 'view';
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('Enter a valid email address.'); return; }
-      if (db.users.find(u => u.id === ev.customerId)?.email.toLowerCase() === email) { toast('That email is the owner of this event.'); return; }
-      const u = db.users.find(x => x.email.toLowerCase() === email);
+      const ownerEmail = ev.customerId === me.id ? me.email : db.users.find(u => u.id === ev.customerId)?.email;
+      if (String(ownerEmail || '').toLowerCase() === email) { toast('That email is the owner of this event.'); return; }
+      const u = R ? null : db.users.find(x => String(x.email || '').toLowerCase() === email);
       if (u?.role === 'vendor') { toast('That email belongs to a vendor account. Vendors see their own details from their dashboard.'); return; }
       const name = String(fd.get('name') || '').trim() || u?.name || email.split('@')[0];
       const same = x => x.email === email && (m.scope === 'arr' ? arrMatch(m)(x) : x.eventId === ev.id && x.scope === 'event');
@@ -1129,7 +1165,7 @@
       if (old) Object.assign(old, { role, name });
       else db.shares.push({ id: uid('sh'), eventId: ev.id, scope: m.scope, ...(m.scope === 'arr' ? { sub: m.sub, sec: m.sec, pid: m.pid } : {}), email, name, role, by: me.id, at: Date.now() });
       persist(); render();
-      toast(u ? `${name} can see it next time they log in on this device.` : `Saved. ${name} will see it after creating a customer account with ${email} on this device.`);
+      toast(R ? `${name} can see it when they log in with ${email}.` : u ? `${name} can see it next time they log in on this device.` : `Saved. ${name} will see it after creating a customer account with ${email} on this device.`);
     },
     pick: (f, fd) => {
       const m = st.modal, ev = findEv(m.ev), sub = ev?.subs.find(s => s.id === m.sub);
@@ -1153,6 +1189,7 @@
       if (!g('business')) { toast('Add your business name.'); return; }
       Object.assign(v, { business: g('business'), phone: g('phone'), email: g('email'), city: g('city'), area: g('area'), about: g('about') });
       if (g('name')) me.name = g('name');
+      if (R) R.saveProfile(me);
       persist(); go('home'); toast('Profile saved.');
     }
   };
@@ -1175,7 +1212,7 @@
   async function addImages(files) {
     const d = st.edit; if (!d) return;
     const list = [...files].filter(f => f.type.startsWith('image/')), room = 4 - d.images.length;
-    for (const f of list.slice(0, room)) { try { d.images.push(await shrink(f)); } catch { toast('One of those photos could not be read.'); } }
+    for (const f of list.slice(0, room)) { try { const src = await shrink(f); d.images.push(R ? await R.uploadPhoto(src) : src); } catch { toast('One of those photos could not be saved.'); } }
     if (list.length > room) toast('A portfolio holds up to 4 photos in this draft.');
     render();
   }
@@ -1244,6 +1281,26 @@
   // ---------- start ----------
   const hot = window.claude?.hot;
   hot?.snapshot?.(() => ({ st: { ...st, modal: st.modal?.type === 'confirm' ? null : st.modal, err: '' } }));
-  const start = d => { if (d && d.st) Object.assign(st, d.st); if (me && me.role !== 'customer') st.role = 'vendor'; render(); };
+  const start = async d => {
+    if (d && d.st) Object.assign(st, d.st);
+    if (R) {
+      R.setHandlers(e => toast('Couldn\'t save that change: ' + (e?.message || 'please check your connection') + '.'), () => {});
+      try { const ses = await R.session(); const u = ses && await R.profileFor(ses.user); if (u) return enterRemote(u, false); }
+      catch { st.err = 'Couldn\'t reach the app\'s database just now. Refresh the page to try again.'; }
+      me = null; return render();
+    }
+    if (me && me.role !== 'customer') st.role = 'vendor';
+    render();
+  };
+  // Hosted site: pick up changes other people made (messages, ticks, shares) every 20 seconds.
+  if (R) {
+    const busyNow = () => st.modal || R.pending() || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+    const refresh = async () => {
+      if (!me || document.hidden || busyNow()) return;
+      try { const next = await R.loadAll(me); if (busyNow()) return; if (JSON.stringify(next) !== JSON.stringify(db)) { const y = window.scrollY; db = next; render(); window.scrollTo(0, y); } } catch {}
+    };
+    setInterval(refresh, 20000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  }
   hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
 }
