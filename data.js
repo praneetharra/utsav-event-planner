@@ -135,5 +135,57 @@ window.UTSAV = (() => {
     other: { fields: [['needs', 'What you need', ''], ['timing', 'Timings', ''], ['place', 'Where', '']], list: 'Items', listHint: 'Add an item', refs: 'Reference photos' }
   };
 
-  return { CATS, ICONS, TYPES, CITIES, UNITS, VENDORS, BRIEFS };
+
+  // Stock photos for the hosted site (Unsplash License: free to use, no permission needed).
+  // The claude.ai preview can't load outside images, so the app falls back to drawn art there.
+  const PH = {
+    canopy: '1727430256509-0f897d6f4765', ceremony: '1587271636175-90d58cdad458', ritual: '1587271407850-8d438ca9fdf2',
+    couple: '1599462616558-2b75fd26a283', river: '1630526720753-aa4e71acf67d', couple2: '1665960213508-48f07086d49c',
+    bride: '1610173827043-9db50e0d8ef9', bride2: '1610047614301-13c63f00c032',
+    henna: '1621801306185-8c0ccf9c8eb8', henna2: '1505932794465-147d1f1b2c97', henna3: '1771992226177-759e116e72f4',
+    haldi: '1780227102903-956ab5da42d0', haldi2: '1670774837214-21b88943a6bb', haldi3: '1681717166573-f71589207785',
+    dance: '1724847665609-c648e04dda32', dance2: '1587012521796-6359d3678f2a',
+    thali: '1742281257687-092746ad6021', thali2: '1742281258189-3b933879867a', thali3: '1742281257707-0c7f7e5ca9c6', thali4: '1794468507547-1c193172d3c2',
+    stage: '1745573673583-a51f665ae48e', stage2: '1591203281954-23fa2ff8ef18', stage3: '1745573674206-1d4805fcc427',
+    garland: '1789971649652-ae5dfeeaa7b4', marigold: '1796374515459-c50496ff2456', arch: '1772127822552-ce9ef537bdcf',
+    lawn: '1772127822562-a898d9f5733c', lawn2: '1772127822525-7eda37383b9f', lawn3: '1772127822514-682aeffcc0d3',
+    dj: '1470225620780-dba8ba36b745', mixer: '1594623930572-300a3011d9ae',
+    invite: '1721176487015-5408ae0e9bc2', invite2: '1632610992723-82d7c212f6d7',
+    bday: '1741969494307-55394e3e4071', bday2: '1643175816971-a463dee6ae61', rings: '1697217866029-2aef7068ecee',
+    diya: '1605292356183-a77d0a9c9d1d', diya2: '1577083753695-e010191bacb5',
+    shooter: '1623783356340-95375aac85ce', camera: '1488684430052-f2d92fb178c2'
+  };
+  const photo = (k, w = 800) => PH[k] ? `https://images.unsplash.com/photo-${PH[k]}?auto=format&fit=crop&w=${w}&q=70` : '';
+  // Photos for the sample portfolios, by title, and a few for each service.
+  const PF_PHOTOS = {
+    'Candid wedding photography': ['couple', 'canopy', 'bride', 'river'],
+    'Pre-wedding shoots': ['river', 'couple2', 'shooter'],
+    'South Indian wedding feast': ['thali', 'thali3', 'thali2'],
+    'Live counters & chaat': ['thali2', 'thali4', 'thali'],
+    'Haldi & Mehendi decor': ['haldi2', 'garland', 'marigold'],
+    'Mandap and stage design': ['ceremony', 'stage', 'arch'],
+    'Sangeeth DJ & choreography': ['dance', 'dj', 'dance2'],
+    'Bridal mehendi': ['henna2', 'henna', 'henna3'],
+    'Open lawn for 1,000 guests': ['lawn', 'lawn2', 'lawn3'],
+    'Wedding films & teasers': ['canopy', 'couple2', 'camera'],
+    'Traditional banana-leaf meals': ['thali4', 'thali3', 'thali'],
+    'Birthday and baby shower themes': ['bday', 'bday2'],
+    'Traditional + candid combo': ['ritual', 'couple', 'bride2'],
+    'Banquet hall for 600 guests': ['stage3', 'ritual', 'stage2'],
+    'Bridal makeup, HD and airbrush': ['bride2', 'bride'],
+    'Birthday party buffets': ['thali2', 'bday'],
+    'Live band & dhol': ['dance2', 'dj', 'mixer'],
+    'Custom wedding invitations': ['invite', 'invite2']
+  };
+  const CAT_PHOTOS = { photography: ['shooter', 'camera', 'couple'], catering: ['thali', 'thali3'], decor: ['stage', 'garland'], venue: ['lawn', 'lawn2'], makeup: ['bride', 'bride2'], music: ['dj', 'dance'], invites: ['invite', 'invite2'], other: ['diya', 'diya2'] };
+  // A photo for a ceremony or event by its name.
+  function scenePhoto(name, w) {
+    const k = String(name || '').toLowerCase();
+    const key = /haldi/.test(k) ? 'haldi' : /mehe?n?d|henna/.test(k) ? 'henna' : /sang|dance|music/.test(k) ? 'dance' : /recep/.test(k) ? 'stage2'
+      : /engage|ring/.test(k) ? 'rings' : /birthday|cake/.test(k) ? 'bday' : /anniv/.test(k) ? 'couple2' : /baby|naming/.test(k) ? 'diya2'
+      : /house|puja/.test(k) ? 'diya' : /pre-wedding/.test(k) ? 'river' : /wedding|muhurt|mandap|shaadi/.test(k) ? 'canopy' : '';
+    return key ? photo(key, w) : '';
+  }
+
+  return { CATS, ICONS, TYPES, CITIES, UNITS, VENDORS, BRIEFS, PH, photo, PF_PHOTOS, CAT_PHOTOS, scenePhoto };
 })();

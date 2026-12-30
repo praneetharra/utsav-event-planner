@@ -1,6 +1,15 @@
-# Utsav event planner (first draft)
+# UtsavDost event planner
 
-A working first draft of an event management app with separate customer and vendor logins.
+An event planning app for Indian celebrations, with separate customer and vendor logins.
+
+## Brand
+The product name, tagline and footer credit live in one file, `brand.js` (`window.BRAND`). Change `name` there to rename the whole site (UtsavPlanner, UtsavDost or anything else).
+
+## Design
+- Colours: rani pink `#c2185b` (main), marigold `#f4a81d` (accent), peacock green `#0e6b5c` (support), set as CSS variables at the top of `styles.css`, with a dark theme that follows the device setting.
+- Type: Fraunces for headings and Plus Jakarta Sans for everything else, from Google Fonts.
+- Pictures: `art.js` draws an illustration for every ceremony (mandap, haldi, mehendi, sangeeth, reception and more) and every service. On the hosted site, free photos from Unsplash (Unsplash License) fade in over the illustration; the photo ids are in `data.js` (`PH`). If a photo fails, or in the claude.ai preview, the illustration shows.
+- Layout: sidebar on desktop, top bar and bottom tabs on phones.
 
 ## Stack
 Plain HTML, CSS and JavaScript with no build step, so any later stage can pick it up as is.
@@ -14,22 +23,24 @@ Supabase project: `stateless-apps` (tables prefixed `utsav_`, photos in the `uts
 - `backend.js`: Supabase login, loading everything the person can see, and saving only the rows that changed
 
 - `index.html`: page shell, fonts, city list
+- `brand.js`: product name, tagline and photo credit
+- `art.js`: illustrations for ceremonies, services and the logo
 - `config.js`: Supabase URL and publishable key (public by design; row level security protects the data)
-- `styles.css`: all styling (maroon and marigold theme, light and dark)
+- `styles.css`: the design system and all styling (light and dark)
 - `data.js`: service categories, event types with suggested sub-events, and the made-up sample vendors
 - `app.js`: state, sample data seeding, views, actions and form handling
 
 ## Demo logins (password `demo123` for all)
-- Customer: `priya@example.com` (has a sample wedding with Sangeeth, Haldi, Wedding day and Reception, plus a birthday)
+- Customer: `priya@example.com` (has a sample wedding with Mehendi, Sangeeth, Haldi, Wedding day and Reception, plus a birthday)
 - Shared with: `kiran@example.com` can edit the Sangeeth photography details only; `meera@example.com` can view the whole wedding
 - Vendor: `lens@example.com` (Lens & Light Studio). Every sample vendor in `data.js` can log in with its email.
 
 ## Data model (stage 2)
 - Each vendor added to a section (`section.vendors[]`) carries its own working details: `brief` (fields per service, see `BRIEFS` in data.js), `list` (shot list, menu items...), `refs` (reference photos), `msgs` (customer and vendor messages) and `deal` (price, advance, includes, terms, and a tick from each side).
 - `db.shares[]`: `{ eventId, scope: 'event' | 'arr', sub, sec, pid, email, name, role: 'view' | 'manage', by }`. Access is matched by the logged-in customer's email.
-- Store version 2. Data saved by the first draft is upgraded on load (same localStorage key).
+- Store version 3. Older browser data is upgraded on load (same localStorage key); version 3 adds the richer sample wedding.
 
-## What's in the draft
+## What's in the app
 - Separate customer and vendor sign-up and log-in (a customer account can't log in on the vendor tab, and the other way round)
 - Customers: pick an event type, choose suggested sub-events or add their own, then manage each sub-event's date, time and venue
 - Each sub-event starts with Photography, Catering, Decor and Guest list sections; customers can add custom sections, rename or remove any

@@ -1,25 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Utsav event planner</title>
-<meta name="claude:search" content="A first-draft event management app with separate customer and vendor logins. Customers plan weddings, birthdays and other events, split them into sub-events such as Sangeeth, Haldi and Reception, and track photography, catering, decor, guest lists and custom sections for each. Customers search sample vendors, add them to a sub-event, and work out a brief, reference photos, messages and an agreement with each vendor; they can share one vendor's details or a whole event with view or manage access. Vendors create portfolios and reply to customers. Maroon and marigold styling with a flower garland, similar to a wedding planner or vendor marketplace.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UtsavDost: plan every ceremony, together</title>
+<meta name="claude:search" content="An event planning app for Indian celebrations with separate customer and vendor logins. Families plan weddings, engagements and birthdays as a set of ceremonies such as Mehendi, Sangeeth, Haldi and Reception, each with its own vendors, budget, guest list and to-dos, find vendors by service and city, and agree briefs and terms with them. Vendors publish portfolios and reply to clients. Rani pink, marigold and peacock green design with photography and illustrations, like a wedding planner or vendor marketplace.">
+<meta name="description" content="Plan every ceremony of your celebration in one place: vendors, budgets, guest lists and everyone helping.">
+<meta name="theme-color" content="#c2185b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c2185b'/%3E%3Cpath d='M7.5 19.5c3 4.6 14 4.6 17 0-1.2-1-3-1.4-8.5-1.4s-7.3.4-8.5 1.4z' fill='%23fbbf24'/%3E%3Cpath d='M16 17c-3-2.6-2.6-6.4 0-10 2.6 3.6 3 7.4 0 10z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="app"><p class="boot">Loading Utsav event planner…</p></div>
+<div id="app"><p class="boot">Loading…</p></div>
 <div id="modal"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <datalist id="cities"><option value="Hyderabad"><option value="Bengaluru"><option value="Chennai"><option value="Mumbai"><option value="Delhi"><option value="Pune"><option value="Kolkata"><option value="Vijayawada"><option value="Visakhapatnam"></datalist>
+<script src="brand.js"></script>
 <script src="config.js"></script>
 <script>
   // On the hosted site config.js names the Supabase project; on claude.ai it is absent and data stays in the browser.
   if (window.UTSAV_CONFIG) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"><\/script><script src="backend.js"><\/script>');
 </script>
+<script src="art.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
