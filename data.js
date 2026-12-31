@@ -155,35 +155,41 @@ window.UTSAV = (() => {
     diya: '1605292356183-a77d0a9c9d1d', diya2: '1577083753695-e010191bacb5',
     shooter: '1623783356340-95375aac85ce', camera: '1488684430052-f2d92fb178c2'
   };
-  const photo = (k, w = 800) => PH[k] ? `https://images.unsplash.com/photo-${PH[k]}?auto=format&fit=crop&w=${w}&q=70` : '';
+  // Photo-style images made for this app (stored in img/, so they show everywhere, the claude.ai preview included).
+  const LOCAL = {
+    mandap: 'img/mandap.jpg', haldiP: 'img/haldi.jpg', mehendi: 'img/mehendi.jpg', sangeeth: 'img/sangeeth.jpg',
+    reception: 'img/reception.jpg', feast: 'img/feast.jpg', decorP: 'img/decor.jpg', stageP: 'img/stage.jpg',
+    venue: 'img/venue.jpg', cards: 'img/invitations.jpg', party: 'img/birthday.jpg', photog: 'img/photographer.jpg'
+  };
+  const photo = (k, w = 800) => LOCAL[k] || (PH[k] ? `https://images.unsplash.com/photo-${PH[k]}?auto=format&fit=crop&w=${w}&q=70` : '');
   // Photos for the sample portfolios, by title, and a few for each service.
   const PF_PHOTOS = {
-    'Candid wedding photography': ['couple', 'canopy', 'bride', 'river'],
-    'Pre-wedding shoots': ['river', 'couple2', 'shooter'],
-    'South Indian wedding feast': ['thali', 'thali3', 'thali2'],
-    'Live counters & chaat': ['thali2', 'thali4', 'thali'],
-    'Haldi & Mehendi decor': ['haldi2', 'garland', 'marigold'],
-    'Mandap and stage design': ['ceremony', 'stage', 'arch'],
-    'Sangeeth DJ & choreography': ['dance', 'dj', 'dance2'],
-    'Bridal mehendi': ['henna2', 'henna', 'henna3'],
-    'Open lawn for 1,000 guests': ['lawn', 'lawn2', 'lawn3'],
-    'Wedding films & teasers': ['canopy', 'couple2', 'camera'],
-    'Traditional banana-leaf meals': ['thali4', 'thali3', 'thali'],
-    'Birthday and baby shower themes': ['bday', 'bday2'],
-    'Traditional + candid combo': ['ritual', 'couple', 'bride2'],
-    'Banquet hall for 600 guests': ['stage3', 'ritual', 'stage2'],
-    'Bridal makeup, HD and airbrush': ['bride2', 'bride'],
-    'Birthday party buffets': ['thali2', 'bday'],
-    'Live band & dhol': ['dance2', 'dj', 'mixer'],
-    'Custom wedding invitations': ['invite', 'invite2']
+    'Candid wedding photography': ['photog', 'mandap', 'couple', 'canopy', 'bride', 'river'],
+    'Pre-wedding shoots': ['venue', 'photog', 'river', 'couple2', 'shooter'],
+    'South Indian wedding feast': ['feast', 'thali', 'thali3', 'thali2'],
+    'Live counters & chaat': ['reception', 'feast', 'thali2', 'thali4', 'thali'],
+    'Haldi & Mehendi decor': ['decorP', 'haldiP', 'haldi2', 'garland', 'marigold'],
+    'Mandap and stage design': ['mandap', 'stageP', 'ceremony', 'stage', 'arch'],
+    'Sangeeth DJ & choreography': ['sangeeth', 'dance', 'dj', 'dance2'],
+    'Bridal mehendi': ['mehendi', 'henna2', 'henna', 'henna3'],
+    'Open lawn for 1,000 guests': ['venue', 'lawn', 'lawn2', 'lawn3'],
+    'Wedding films & teasers': ['sangeeth', 'mandap', 'canopy', 'couple2', 'camera'],
+    'Traditional banana-leaf meals': ['feast', 'thali4', 'thali3', 'thali'],
+    'Birthday and baby shower themes': ['party', 'bday', 'bday2'],
+    'Traditional + candid combo': ['haldiP', 'photog', 'ritual', 'couple', 'bride2'],
+    'Banquet hall for 600 guests': ['reception', 'stageP', 'stage3', 'ritual', 'stage2'],
+    'Bridal makeup, HD and airbrush': ['haldiP', 'mehendi', 'bride2', 'bride'],
+    'Birthday party buffets': ['feast', 'party', 'thali2', 'bday'],
+    'Live band & dhol': ['stageP', 'sangeeth', 'dance2', 'dj', 'mixer'],
+    'Custom wedding invitations': ['cards', 'invite', 'invite2']
   };
-  const CAT_PHOTOS = { photography: ['shooter', 'camera', 'couple'], catering: ['thali', 'thali3'], decor: ['stage', 'garland'], venue: ['lawn', 'lawn2'], makeup: ['bride', 'bride2'], music: ['dj', 'dance'], invites: ['invite', 'invite2'], other: ['diya', 'diya2'] };
+  const CAT_PHOTOS = { photography: ['photog', 'shooter', 'camera'], catering: ['feast', 'thali'], decor: ['decorP', 'stage'], venue: ['venue', 'lawn'], makeup: ['mehendi', 'bride'], music: ['sangeeth', 'dj'], invites: ['cards', 'invite'], other: ['stageP', 'diya'] };
   // A photo for a ceremony or event by its name.
   function scenePhoto(name, w) {
     const k = String(name || '').toLowerCase();
-    const key = /haldi/.test(k) ? 'haldi' : /mehe?n?d|henna/.test(k) ? 'henna' : /sang|dance|music/.test(k) ? 'dance' : /recep/.test(k) ? 'stage2'
-      : /engage|ring/.test(k) ? 'rings' : /birthday|cake/.test(k) ? 'bday' : /anniv/.test(k) ? 'couple2' : /baby|naming/.test(k) ? 'diya2'
-      : /house|puja/.test(k) ? 'diya' : /pre-wedding/.test(k) ? 'river' : /wedding|muhurt|mandap|shaadi/.test(k) ? 'canopy' : '';
+    const key = /haldi/.test(k) ? 'haldiP' : /mehe?n?d|henna/.test(k) ? 'mehendi' : /sang|dance|music/.test(k) ? 'sangeeth' : /recep/.test(k) ? 'reception'
+      : /engage|ring/.test(k) ? 'rings' : /birthday|cake/.test(k) ? 'party' : /anniv/.test(k) ? 'couple2' : /baby|naming/.test(k) ? 'diya2'
+      : /house|puja/.test(k) ? 'diya' : /pre-wedding/.test(k) ? 'river' : /wedding|muhurt|mandap|shaadi/.test(k) ? 'mandap' : /corporate|office/.test(k) ? 'stageP' : '';
     return key ? photo(key, w) : '';
   }
 

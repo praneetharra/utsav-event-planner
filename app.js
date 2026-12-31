@@ -88,8 +88,11 @@
   // Outside photos load only on the hosted site; claude.ai previews block them, so drawn art shows instead.
   const PHOTOS_ON = !!R || !/claude|anthropic|localhost|^$/.test(location.hostname || '');
   // A box that shows drawn art straight away and fades a photo in over it once the photo loads.
+  // Images bundled in img/ load everywhere, the preview included.
+  const isLocal = u => /^img\//.test(u || '');
+  const canShow = u => !!u && (PHOTOS_ON || isLocal(u));
   function pic(url, art, cls = '', alt = '') {
-    const img = url && PHOTOS_ON ? `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
+    const img = canShow(url) ? `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
     return `<div class="ph ${cls}">${art}${img}</div>`;
   }
   const own = s => `<div class="ph"><img class="ok" src="${esc(s)}" alt=""></div>`;
@@ -97,9 +100,9 @@
     const up = (p.images || []).filter(okImg);
     if (up.length) return up;
     const keys = PF_PHOTOS[p.title] || [];
-    if (keys.length) return keys.map(k => photo(k, w));
     const pool = CAT_PHOTOS[p.cat] || CAT_PHOTOS.other;
-    return [photo(pool[Math.abs(A.hash(p.title)) % pool.length], w)];
+    const list = (keys.length ? keys : [pool[Math.abs(A.hash(p.title)) % pool.length]]).map(k => photo(k, w)).filter(canShow);
+    return list.length ? list : [''];
   }
   function pfCover(p, w = 700, cls = '') {
     const up = (p.images || []).filter(okImg);
@@ -463,7 +466,7 @@
   function samplePf(title) { const p = sampleData().portfolios.find(x => x.title === title); return p ? pfCard(p, true) : ''; }
 
   function viewLanding() {
-    const subs = [['Mehendi', 'Thu, 11 Feb', 'henna'], ['Sangeeth', 'Fri, 12 Feb', 'dance'], ['Haldi', 'Sat, 13 Feb', 'haldi'], ['Wedding day', 'Sun, 14 Feb', 'canopy']];
+    const subs = [['Mehendi', 'Thu, 11 Feb', 'mehendi'], ['Sangeeth', 'Fri, 12 Feb', 'sangeeth'], ['Haldi', 'Sat, 13 Feb', 'haldiP'], ['Wedding day', 'Sun, 14 Feb', 'mandap']];
     const cats = [['photography', 'wide'], ['catering', ''], ['decor', ''], ['venue', ''], ['makeup', ''], ['music', ''], ['invites', '']];
     const count = id => sampleData().portfolios.filter(p => p.cat === id).length;
     return `${pubNav()}
@@ -472,12 +475,12 @@
         <div>
           <span class="eyebrow"><b>New</b> Weddings, engagements, birthdays and more</span>
           <h1>Plan every ceremony of your celebration, <em>together</em></h1>
-          <p class="lead-row">${esc(B.pitch)} Split the big day into Mehendi, Sangeeth, Haldi and Reception, find trusted vendors nearby, and keep every brief, photo and agreement with them in one place.</p>
+          <p class="lead">${esc(B.pitch)} Split the big day into Mehendi, Sangeeth, Haldi and Reception, find trusted vendors nearby, and keep every brief, photo and agreement with them in one place.</p>
           <div class="cta"><button class="btn primary lg" data-act="pub" data-pub="login" data-mode="signup" data-role="customer">Start planning, it's free ${ui('arrow')}</button><button class="btn lg" data-act="demo" data-email="priya@example.com" data-role="customer">See a sample wedding</button></div>
           <ul class="ticks">${tick('Every ceremony gets its own vendors, budget, guest list and to-dos')}${tick('Work out poses, menus and terms with each vendor in one thread')}${tick('Share one part, or the whole event, with family and helpers')}</ul>
         </div>
         <div class="hero-art">
-          ${pic(photo('canopy', 1200), A.scene('wedding', 'hero'), 'main')}
+          ${pic(photo('mandap', 1200), A.scene('wedding', 'hero'), 'main')}
           <div class="cap"><b>Priya & Arjun</b><small>Hyderabad, 11 to 15 Feb</small></div>
           <div class="float f1"><p class="t">${ui('cal')}5 ceremonies, one plan</p><div class="mini-sub">
             ${[['11', 'FEB', 'Mehendi', '3 of 4'], ['12', 'FEB', 'Sangeeth', '2 of 5'], ['14', 'FEB', 'Wedding day', '6 of 8']].map(([d, m, n, v]) => `<div><span class="d">${d}<br>${m}</span>${n}<small>${v} booked</small></div>`).join('')}</div></div>
@@ -500,7 +503,7 @@
       <section class="band alt" id="features"><div class="wrap">
         <div class="feature">
           <div><p class="kicker">Ceremonies</p><h3>One celebration, many ceremonies, each with its own plan</h3>
-            <p class="lead-row">Every ceremony gets photography, catering, decor and a guest list, plus any section you need, like a pandit, return gifts or transport.</p>
+            <p class="lead">Every ceremony gets photography, catering, decor and a guest list, plus any section you need, like a pandit, return gifts or transport.</p>
             <ul class="ticks">${tick('Budget per section, rolled up for the whole event')}${tick('Guest list with RSVPs and a quick paste-in')}${tick('Progress and to-dos you can tick off')}</ul></div>
           <div class="fx rani"><div class="sub-strip">${subs.map(([n, d, k]) => `<div class="s">${pic(photo(k, 500), A.scene(n, n))}<div><b>${n}</b><small>${d}</small></div></div>`).join('')}</div></div>
         </div>
@@ -511,12 +514,12 @@
             <div class="mock"><p class="bubble">Thanks Priya. I'll bring a second photographer for the dances.</p><div class="mock-row"><span class="pill ok">${ui('check')}Agreed by both</span><small style="margin-left:auto">₹60,000, ₹20,000 advance</small></div></div>
           </div>
           <div><p class="kicker">Vendors</p><h3>Every detail with every vendor, in one thread</h3>
-            <p class="lead-row">Each vendor you add gets a brief made for their service. Share pose ideas and outfits with your photographer, menus and head counts with your caterer.</p>
+            <p class="lead">Each vendor you add gets a brief made for their service. Share pose ideas and outfits with your photographer, menus and head counts with your caterer.</p>
             <ul class="ticks">${tick('Reference photos, lists and messages in one place')}${tick('An agreement each side ticks, cleared if the terms change')}${tick('Vendors reply from their own dashboard')}</ul></div>
         </div>
         <div class="feature">
           <div><p class="kicker">Sharing</p><h3>Share the right part with the right person</h3>
-            <p class="lead-row">Give your cousin just the photography details for the Sangeeth, or give your mother the whole wedding to view. You choose who can view and who can edit.</p>
+            <p class="lead">Give your cousin just the photography details for the Sangeeth, or give your mother the whole wedding to view. You choose who can view and who can edit.</p>
             <ul class="ticks">${tick('View or edit access for each person')}${tick('Share one vendor\'s details or the whole event')}${tick('Copy a neat summary for WhatsApp in one tap')}</ul></div>
           <div class="fx gold"><div class="mock"><p class="t" style="font-weight:750">Who can see Priya & Arjun's wedding</p>
             ${[['Priya', 'Owner', 'rani'], ['Meera', 'Can view the whole wedding', ''], ['Kiran', 'Can edit Sangeeth photography', 'teal']].map(([n, r, c]) => `<div class="mock-row">${avatar(n, 'sm')}<div><b>${n}</b><small>${r}</small></div>${c ? `<span class="pill ${c}">${c === 'rani' ? 'Owner' : 'Editor'}</span>` : '<span class="pill">Viewer</span>'}</div>`).join('')}</div></div>

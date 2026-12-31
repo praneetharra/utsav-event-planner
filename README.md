@@ -8,7 +8,7 @@ The product name, tagline and footer credit live in one file, `brand.js` (`windo
 ## Design
 - Colours: rani pink `#c2185b` (main), marigold `#f4a81d` (accent), peacock green `#0e6b5c` (support), set as CSS variables at the top of `styles.css`, with a dark theme that follows the device setting.
 - Type: Fraunces for headings and Plus Jakarta Sans for everything else, from Google Fonts.
-- Pictures: `art.js` draws an illustration for every ceremony (mandap, haldi, mehendi, sangeeth, reception and more) and every service. On the hosted site, free photos from Unsplash (Unsplash License) fade in over the illustration; the photo ids are in `data.js` (`PH`). If a photo fails, or in the claude.ai preview, the illustration shows.
+- Pictures: 12 photo-style images made with ElevenLabs (Seedream 5 Pro) live in `img/` and show everywhere, the claude.ai preview included: mandap, haldi, mehendi, sangeeth, reception, feast, decor, stage, venue, invitations, birthday and photographer. They are generated, not photos of real events or people. Extra free Unsplash photos (Unsplash License, ids in `data.js` `PH`) fill galleries on the hosted site only. `art.js` draws an illustration under every picture, which shows if an image can't load.
 - Layout: sidebar on desktop, top bar and bottom tabs on phones.
 
 ## Stack
