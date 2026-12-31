@@ -1,0 +1,2118 @@
+{
+ "profiles": [
+  {
+   "id": "cc0a398a-cf4f-42dd-8ec2-ec5c1c8bf7fd",
+   "role": "vendor",
+   "name": "Ravi",
+   "city": "Hyderabad",
+   "email": "lens@example.com"
+  },
+  {
+   "id": "d42c2d3f-55bf-4e45-8e24-afeed3275fcb",
+   "role": "vendor",
+   "name": "Lakshmi",
+   "city": "Hyderabad",
+   "email": "godavari@example.com"
+  },
+  {
+   "id": "b8f06698-2efa-4565-8f97-fb8bcfa0f489",
+   "role": "vendor",
+   "name": "Swathi",
+   "city": "Hyderabad",
+   "email": "marigold@example.com"
+  },
+  {
+   "id": "8bdd52af-f9ff-4327-909c-51bbf7ab2d26",
+   "role": "vendor",
+   "name": "Karthik",
+   "city": "Hyderabad",
+   "email": "rhythm@example.com"
+  },
+  {
+   "id": "739a6121-5587-46dd-a0a5-839017dc0d2c",
+   "role": "vendor",
+   "name": "Sana",
+   "city": "Hyderabad",
+   "email": "henna@example.com"
+  },
+  {
+   "id": "66278b21-a21c-4c57-b480-4ebd302e0497",
+   "role": "vendor",
+   "name": "Prakash",
+   "city": "Hyderabad",
+   "email": "lotus@example.com"
+  },
+  {
+   "id": "8d1b14b1-481b-4e4a-9bd6-fe596d961b38",
+   "role": "vendor",
+   "name": "Nikhil",
+   "city": "Bengaluru",
+   "email": "framestory@example.com"
+  },
+  {
+   "id": "a0dae586-57aa-4f1f-8b3e-cd45d1776928",
+   "role": "vendor",
+   "name": "Shankar",
+   "city": "Bengaluru",
+   "email": "udupi@example.com"
+  },
+  {
+   "id": "bb50592d-e7fd-48d3-b0d4-5aae4a5a5ca6",
+   "role": "vendor",
+   "name": "Ananya",
+   "city": "Bengaluru",
+   "email": "petalpine@example.com"
+  },
+  {
+   "id": "97343c80-5465-4340-bce7-566dafa621f0",
+   "role": "vendor",
+   "name": "Murugan",
+   "city": "Chennai",
+   "email": "kalyana@example.com"
+  },
+  {
+   "id": "05c13617-6c60-452d-81d2-7c4ebecb0ac2",
+   "role": "vendor",
+   "name": "Geetha",
+   "city": "Chennai",
+   "email": "mylapore@example.com"
+  },
+  {
+   "id": "2f8fb1b6-b01a-4557-bc38-243ed8b0769a",
+   "role": "vendor",
+   "name": "Riya",
+   "city": "Mumbai",
+   "email": "glam@example.com"
+  },
+  {
+   "id": "16684da4-0086-4b67-89e6-2866a26d6490",
+   "role": "vendor",
+   "name": "Farhan",
+   "city": "Mumbai",
+   "email": "tiffin@example.com"
+  },
+  {
+   "id": "c93ea414-6a92-4d83-a7bf-6047f74e3779",
+   "role": "vendor",
+   "name": "Harpreet",
+   "city": "Delhi",
+   "email": "beats@example.com"
+  },
+  {
+   "id": "4605a8ab-cc5b-420b-a7a3-8d9040d2f6c5",
+   "role": "vendor",
+   "name": "Neha",
+   "city": "Delhi",
+   "email": "paperleaf@example.com"
+  },
+  {
+   "id": "654f9415-3f81-4720-8beb-38a1a009dadc",
+   "role": "customer",
+   "name": "Kiran",
+   "city": "Hyderabad",
+   "email": "kiran@example.com"
+  },
+  {
+   "id": "66647564-0515-431c-a051-330d7faadbe8",
+   "role": "customer",
+   "name": "Meera",
+   "city": "Hyderabad",
+   "email": "meera@example.com"
+  },
+  {
+   "id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c",
+   "role": "customer",
+   "name": "Priya",
+   "city": "Hyderabad",
+   "email": "priya@example.com"
+  }
+ ],
+ "vendors": [
+  {
+   "id": "f11bde0e-ad0b-4f3f-9386-675a94240516",
+   "user_id": "cc0a398a-cf4f-42dd-8ec2-ec5c1c8bf7fd",
+   "business": "Lens & Light Studio",
+   "phone": "+91 90000 10001",
+   "email": "lens@example.com",
+   "city": "Hyderabad",
+   "area": "Banjara Hills",
+   "about": "A team of four photographers and two filmmakers covering weddings across Telangana and Andhra.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "5e380c6c-4d53-4cba-9ded-cefa9d896437",
+   "user_id": "d42c2d3f-55bf-4e45-8e24-afeed3275fcb",
+   "business": "Godavari Caterers",
+   "phone": "+91 90000 10002",
+   "email": "godavari@example.com",
+   "city": "Hyderabad",
+   "area": "Kukatpally",
+   "about": "Andhra and Telangana wedding menus, cooked fresh at the venue.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "053a5073-68f5-418b-88b2-3b65a17688b0",
+   "user_id": "b8f06698-2efa-4565-8f97-fb8bcfa0f489",
+   "business": "Marigold Mantra Decor",
+   "phone": "+91 90000 10003",
+   "email": "marigold@example.com",
+   "city": "Hyderabad",
+   "area": "Jubilee Hills",
+   "about": "Flower-first decor for home functions and big venues.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "9114ca18-7ce3-495f-8264-3954dc801962",
+   "user_id": "8bdd52af-f9ff-4327-909c-51bbf7ab2d26",
+   "business": "Rhythm Republic",
+   "phone": "+91 90000 10004",
+   "email": "rhythm@example.com",
+   "city": "Hyderabad",
+   "area": "Gachibowli",
+   "about": "DJs, choreographers and sound for Sangeeth nights.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "a6fb321a-025c-4961-bdef-ee7ea7e21b40",
+   "user_id": "739a6121-5587-46dd-a0a5-839017dc0d2c",
+   "business": "Henna by Sana",
+   "phone": "+91 90000 10005",
+   "email": "henna@example.com",
+   "city": "Hyderabad",
+   "area": "Tolichowki",
+   "about": "Bridal and guest mehendi, traditional and modern patterns.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "d4eb8663-262a-4084-8601-22973600ea30",
+   "user_id": "66278b21-a21c-4c57-b480-4ebd302e0497",
+   "business": "Lotus Lawns",
+   "phone": "+91 90000 10006",
+   "email": "lotus@example.com",
+   "city": "Hyderabad",
+   "area": "Shamshabad",
+   "about": "Open lawns and a covered hall near the airport road.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "414233b4-dd5c-436f-a78c-f23061931818",
+   "user_id": "8d1b14b1-481b-4e4a-9bd6-fe596d961b38",
+   "business": "Frame Story Films",
+   "phone": "+91 90000 10007",
+   "email": "framestory@example.com",
+   "city": "Bengaluru",
+   "area": "Indiranagar",
+   "about": "Cinematic wedding films with drone coverage.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "de4d2be8-1de5-4941-892c-a2762c993768",
+   "user_id": "a0dae586-57aa-4f1f-8b3e-cd45d1776928",
+   "business": "Udupi Grand Caterers",
+   "phone": "+91 90000 10008",
+   "email": "udupi@example.com",
+   "city": "Bengaluru",
+   "area": "Jayanagar",
+   "about": "Pure vegetarian Udupi-style catering for 50 to 2,000 guests.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "c78bed3b-65ce-4c78-9db6-1b62130c8a9d",
+   "user_id": "bb50592d-e7fd-48d3-b0d4-5aae4a5a5ca6",
+   "business": "Petal & Pine",
+   "phone": "+91 90000 10009",
+   "email": "petalpine@example.com",
+   "city": "Bengaluru",
+   "area": "Whitefield",
+   "about": "Themed decor for birthdays, baby showers and small functions.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "bcb97b3d-cd20-4723-8930-23403b7eb38d",
+   "user_id": "97343c80-5465-4340-bce7-566dafa621f0",
+   "business": "Kalyana Clicks",
+   "phone": "+91 90000 10010",
+   "email": "kalyana@example.com",
+   "city": "Chennai",
+   "area": "T. Nagar",
+   "about": "Traditional and candid photography for Tamil weddings.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "ccce42ad-7c22-4780-8344-864d0d9818fd",
+   "user_id": "05c13617-6c60-452d-81d2-7c4ebecb0ac2",
+   "business": "Mylapore Mahal",
+   "phone": "+91 90000 10011",
+   "email": "mylapore@example.com",
+   "city": "Chennai",
+   "area": "Mylapore",
+   "about": "An air-conditioned wedding hall with a dining hall below.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "6f8d2563-8af3-40b7-84ad-f1a1bd097863",
+   "user_id": "2f8fb1b6-b01a-4557-bc38-243ed8b0769a",
+   "business": "Glam by Riya",
+   "phone": "+91 90000 10012",
+   "email": "glam@example.com",
+   "city": "Mumbai",
+   "area": "Bandra",
+   "about": "Bridal and party makeup, HD and airbrush.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "cebe969d-561f-4a3b-89d4-0d8c41731288",
+   "user_id": "16684da4-0086-4b67-89e6-2866a26d6490",
+   "business": "The Tiffin Table",
+   "phone": "+91 90000 10013",
+   "email": "tiffin@example.com",
+   "city": "Mumbai",
+   "area": "Andheri",
+   "about": "Party buffets for homes and small halls.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "8f2c28c2-6c71-4ce5-8065-cfb3f90a8d33",
+   "user_id": "c93ea414-6a92-4d83-a7bf-6047f74e3779",
+   "business": "Shaadi Beats",
+   "phone": "+91 90000 10014",
+   "email": "beats@example.com",
+   "city": "Delhi",
+   "area": "Lajpat Nagar",
+   "about": "Live bands and dhol for baraats and Sangeeths.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "664eb114-f5ad-40ea-b56b-345a6119a274",
+   "user_id": "4605a8ab-cc5b-420b-a7a3-8d9040d2f6c5",
+   "business": "PaperLeaf Invites",
+   "phone": "+91 90000 10015",
+   "email": "paperleaf@example.com",
+   "city": "Delhi",
+   "area": "Karol Bagh",
+   "about": "Printed and digital invitations, shipped across India.",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  }
+ ],
+ "portfolios": [
+  {
+   "id": "dfe23c45-6da2-4085-aa61-cf78bc25bf76",
+   "vendor_id": "f11bde0e-ad0b-4f3f-9386-675a94240516",
+   "title": "Candid wedding photography",
+   "cat": "photography",
+   "city": "Hyderabad",
+   "area": "Banjara Hills",
+   "price": 60000,
+   "unit": "per day",
+   "descr": "Natural, unposed coverage of every ceremony, from the Haldi splash to the Reception send-off. Two photographers, edited gallery in three weeks.",
+   "highlights": [
+    "Two photographers",
+    "600+ edited photos",
+    "Online gallery for family"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "26352fb7-583e-42f2-bf0d-4e4257254db2",
+   "vendor_id": "f11bde0e-ad0b-4f3f-9386-675a94240516",
+   "title": "Pre-wedding shoots",
+   "cat": "photography",
+   "city": "Hyderabad",
+   "area": "Banjara Hills",
+   "price": 35000,
+   "unit": "per shoot",
+   "descr": "Half-day shoot at a location you pick in and around Hyderabad, with outfit changes and a short teaser reel.",
+   "highlights": [
+    "Up to 3 outfits",
+    "60-second teaser",
+    "Location scouting"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:21:16.266742+00:00"
+  },
+  {
+   "id": "a3ea7434-57e4-474c-9e09-7965c54ed8d7",
+   "vendor_id": "5e380c6c-4d53-4cba-9ded-cefa9d896437",
+   "title": "South Indian wedding feast",
+   "cat": "catering",
+   "city": "Hyderabad",
+   "area": "Kukatpally",
+   "price": 650,
+   "unit": "per plate",
+   "descr": "A full traditional meal served on banana leaf or buffet, with pulihora, gongura, two curries, payasam and more.",
+   "highlights": [
+    "Veg and non-veg menus",
+    "Tasting session",
+    "Serving staff included"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:20:16.266742+00:00"
+  },
+  {
+   "id": "56478985-e03d-4a39-b029-0ba086522159",
+   "vendor_id": "5e380c6c-4d53-4cba-9ded-cefa9d896437",
+   "title": "Live counters & chaat",
+   "cat": "catering",
+   "city": "Hyderabad",
+   "area": "Kukatpally",
+   "price": 350,
+   "unit": "per plate",
+   "descr": "Dosa, pani puri and jalebi counters that keep Sangeeth and Mehendi guests happy through the evening.",
+   "highlights": [
+    "4 live counters",
+    "Evening events",
+    "Kids menu"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:19:16.266742+00:00"
+  },
+  {
+   "id": "ac64e4ba-75ce-49dd-a3c6-6cc417f321f2",
+   "vendor_id": "053a5073-68f5-418b-88b2-3b65a17688b0",
+   "title": "Haldi & Mehendi decor",
+   "cat": "decor",
+   "city": "Hyderabad",
+   "area": "Jubilee Hills",
+   "price": 80000,
+   "unit": "per event",
+   "descr": "Marigold drapes, floor seating, swings and photo corners in yellow and green.",
+   "highlights": [
+    "Fresh marigold",
+    "Photo booth",
+    "Set up in 4 hours"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:18:16.266742+00:00"
+  },
+  {
+   "id": "2513ed52-2464-41da-be7d-5a201a136bdc",
+   "vendor_id": "053a5073-68f5-418b-88b2-3b65a17688b0",
+   "title": "Mandap and stage design",
+   "cat": "decor",
+   "city": "Hyderabad",
+   "area": "Jubilee Hills",
+   "price": 250000,
+   "unit": "per event",
+   "descr": "Custom mandap and reception stage with lighting, entry arch and aisle flowers.",
+   "highlights": [
+    "3D design preview",
+    "Lighting included",
+    "Entry arch"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:17:16.266742+00:00"
+  },
+  {
+   "id": "8276365a-64a3-4745-ad14-86ba87f4ecd7",
+   "vendor_id": "9114ca18-7ce3-495f-8264-3954dc801962",
+   "title": "Sangeeth DJ & choreography",
+   "cat": "music",
+   "city": "Hyderabad",
+   "area": "Gachibowli",
+   "price": 45000,
+   "unit": "per event",
+   "descr": "A DJ with full sound and lights, plus three rehearsal sessions for family dance performances.",
+   "highlights": [
+    "3 rehearsals",
+    "Sound and lights",
+    "Custom song mixes"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:16:16.266742+00:00"
+  },
+  {
+   "id": "e90f5099-9ecb-49a2-bd69-de3da53e91d7",
+   "vendor_id": "a6fb321a-025c-4961-bdef-ee7ea7e21b40",
+   "title": "Bridal mehendi",
+   "cat": "makeup",
+   "city": "Hyderabad",
+   "area": "Tolichowki",
+   "price": 15000,
+   "unit": "per event",
+   "descr": "Full hands and feet bridal designs, with two artists for guests on the same day.",
+   "highlights": [
+    "Organic henna",
+    "2 guest artists",
+    "Name hidden in the design"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:15:16.266742+00:00"
+  },
+  {
+   "id": "5c128c2e-ddd9-4974-8c24-54ef5f289bf9",
+   "vendor_id": "d4eb8663-262a-4084-8601-22973600ea30",
+   "title": "Open lawn for 1,000 guests",
+   "cat": "venue",
+   "city": "Hyderabad",
+   "area": "Shamshabad",
+   "price": 300000,
+   "unit": "per day",
+   "descr": "Two acres of lawn with a covered dining area, bridal rooms and parking for 300 cars.",
+   "highlights": [
+    "1,000 guests",
+    "Bridal rooms",
+    "Parking for 300 cars"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:14:16.266742+00:00"
+  },
+  {
+   "id": "9cce7b74-a2f8-42c5-b947-03db41650c38",
+   "vendor_id": "414233b4-dd5c-436f-a78c-f23061931818",
+   "title": "Wedding films & teasers",
+   "cat": "photography",
+   "city": "Bengaluru",
+   "area": "Indiranagar",
+   "price": 90000,
+   "unit": "per event",
+   "descr": "A 5-minute highlight film, a full-length edit and a teaser for social media.",
+   "highlights": [
+    "Drone coverage",
+    "Highlight film",
+    "Same-day teaser"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:13:16.266742+00:00"
+  },
+  {
+   "id": "e03a92fd-6141-48fe-96e9-e80ec0776411",
+   "vendor_id": "de4d2be8-1de5-4941-892c-a2762c993768",
+   "title": "Traditional banana-leaf meals",
+   "cat": "catering",
+   "city": "Bengaluru",
+   "area": "Jayanagar",
+   "price": 550,
+   "unit": "per plate",
+   "descr": "Twenty-item Udupi meal with holige, bisi bele bath and filter coffee.",
+   "highlights": [
+    "Pure vegetarian",
+    "20 items",
+    "Filter coffee counter"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:12:16.266742+00:00"
+  },
+  {
+   "id": "5135958e-8c8b-4655-b3e2-73041d6c5924",
+   "vendor_id": "c78bed3b-65ce-4c78-9db6-1b62130c8a9d",
+   "title": "Birthday and baby shower themes",
+   "cat": "decor",
+   "city": "Bengaluru",
+   "area": "Whitefield",
+   "price": 25000,
+   "unit": "per event",
+   "descr": "Balloon arches, backdrops, cake tables and return-gift corners in the theme you choose.",
+   "highlights": [
+    "30+ themes",
+    "Balloon arch",
+    "Cake table styling"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:11:16.266742+00:00"
+  },
+  {
+   "id": "e5cc6c2f-641f-48d4-a020-bd0031f3ee37",
+   "vendor_id": "bcb97b3d-cd20-4723-8930-23403b7eb38d",
+   "title": "Traditional + candid combo",
+   "cat": "photography",
+   "city": "Chennai",
+   "area": "T. Nagar",
+   "price": 50000,
+   "unit": "per day",
+   "descr": "One traditional and one candid photographer, with a printed album.",
+   "highlights": [
+    "Printed album",
+    "Two photographers",
+    "Muhurtham coverage"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:10:16.266742+00:00"
+  },
+  {
+   "id": "31453225-bfb0-4968-a62d-366b79329602",
+   "vendor_id": "ccce42ad-7c22-4780-8344-864d0d9818fd",
+   "title": "Banquet hall for 600 guests",
+   "cat": "venue",
+   "city": "Chennai",
+   "area": "Mylapore",
+   "price": 180000,
+   "unit": "per day",
+   "descr": "AC hall with stage, dining for 300 at a time and rooms for both families.",
+   "highlights": [
+    "600 guests",
+    "Dining for 300",
+    "Family rooms"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:09:16.266742+00:00"
+  },
+  {
+   "id": "ceaf2114-b186-45ba-8343-afa157ef66e4",
+   "vendor_id": "6f8d2563-8af3-40b7-84ad-f1a1bd097863",
+   "title": "Bridal makeup, HD and airbrush",
+   "cat": "makeup",
+   "city": "Mumbai",
+   "area": "Bandra",
+   "price": 35000,
+   "unit": "per event",
+   "descr": "Bridal makeup and hair with a trial session, plus draping for two outfits.",
+   "highlights": [
+    "Trial session",
+    "Hair and draping",
+    "Travels to venue"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:08:16.266742+00:00"
+  },
+  {
+   "id": "74f76d98-3659-4ccb-98f6-e506b39779be",
+   "vendor_id": "cebe969d-561f-4a3b-89d4-0d8c41731288",
+   "title": "Birthday party buffets",
+   "cat": "catering",
+   "city": "Mumbai",
+   "area": "Andheri",
+   "price": 450,
+   "unit": "per plate",
+   "descr": "Kid-friendly and grown-up menus, from pav bhaji to pasta, set up and cleared by our team.",
+   "highlights": [
+    "Kids menu",
+    "Set-up and clearing",
+    "From 40 guests"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:07:16.266742+00:00"
+  },
+  {
+   "id": "26df37ad-d391-4334-8e36-ee34c058d843",
+   "vendor_id": "8f2c28c2-6c71-4ce5-8065-cfb3f90a8d33",
+   "title": "Live band & dhol",
+   "cat": "music",
+   "city": "Delhi",
+   "area": "Lajpat Nagar",
+   "price": 70000,
+   "unit": "per event",
+   "descr": "A six-piece band for the Sangeeth and two dhol players for the baraat.",
+   "highlights": [
+    "Six-piece band",
+    "Baraat dhol",
+    "Bollywood and Punjabi sets"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:06:16.266742+00:00"
+  },
+  {
+   "id": "4c653d2c-793e-451a-b50f-b7356d555361",
+   "vendor_id": "664eb114-f5ad-40ea-b56b-345a6119a274",
+   "title": "Custom wedding invitations",
+   "cat": "invites",
+   "city": "Delhi",
+   "area": "Karol Bagh",
+   "price": 120,
+   "unit": "per card",
+   "descr": "Designed to your story, printed on handmade paper, with a matching digital invite for WhatsApp.",
+   "highlights": [
+    "Handmade paper",
+    "Digital version",
+    "Ships across India"
+   ],
+   "images": [],
+   "created_at": "2026-12-29T22:05:16.266742+00:00"
+  }
+ ],
+ "events": [
+  {
+   "id": "38341d80-4568-4757-8d7c-d4681bcab559",
+   "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c",
+   "owner_name": "Priya",
+   "type": "birthday",
+   "name": "Aarav turns 5",
+   "date": "2027-03-20",
+   "city": "Bengaluru",
+   "budget": 120000,
+   "subs": [
+    {
+     "id": "subolkgdams9mo",
+     "date": "2027-03-20",
+     "name": "Birthday party",
+     "time": "17:00",
+     "venue": "Clubhouse, Whitefield",
+     "sections": [
+      {
+       "id": "seclzngntls9mo",
+       "cat": "photography",
+       "kind": "plan",
+       "items": [],
+       "notes": "",
+       "title": "Photography",
+       "budget": 0,
+       "guests": [],
+       "status": "todo",
+       "vendors": [],
+       "expected": 0
+      },
+      {
+       "id": "secfz04y9ks9mo",
+       "cat": "catering",
+       "kind": "plan",
+       "items": [],
+       "notes": "",
+       "title": "Catering",
+       "budget": 0,
+       "guests": [],
+       "status": "todo",
+       "vendors": [],
+       "expected": 0
+      },
+      {
+       "id": "sec8du4dcks9mo",
+       "cat": "decor",
+       "kind": "plan",
+       "items": [],
+       "notes": "Theme: space and rockets.",
+       "title": "Decor",
+       "budget": 0,
+       "guests": [],
+       "status": "todo",
+       "vendors": [
+        {
+         "pid": "5135958e-8c8b-4655-b3e2-73041d6c5924",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "sec0lc6nh7s9mo",
+       "cat": null,
+       "kind": "guests",
+       "items": [],
+       "notes": "",
+       "title": "Guest list",
+       "budget": 0,
+       "guests": [],
+       "status": "todo",
+       "vendors": [],
+       "expected": 40
+      }
+     ]
+    }
+   ],
+   "created_at": "2026-12-29T22:22:16.266742+00:00",
+   "updated_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c",
+   "owner_name": "Priya",
+   "type": "wedding",
+   "name": "Priya & Arjun's wedding",
+   "date": "2027-02-14",
+   "city": "Hyderabad",
+   "budget": 2500000,
+   "subs": [
+    {
+     "id": "subxmya7k64m0",
+     "date": "2027-02-11",
+     "name": "Mehendi",
+     "time": "16:00",
+     "venue": "At home, Banjara Hills",
+     "sections": [
+      {
+       "id": "secxmya7k64m5",
+       "cat": "makeup",
+       "kind": "plan",
+       "items": [
+        {
+         "done": true,
+         "text": "Share the design with our names hidden in it"
+        },
+        {
+         "done": false,
+         "text": "Book two extra artists for guests"
+        }
+       ],
+       "notes": "Bride's hands and feet first, then two artists for guests.",
+       "title": "Mehendi artist",
+       "budget": 15000,
+       "guests": [],
+       "status": "done",
+       "vendors": [
+        {
+         "pid": "e90f5099-9ecb-49a2-bd69-de3da53e91d7",
+         "status": "booked"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secxmya7k64m1",
+       "cat": "photography",
+       "kind": "plan",
+       "items": [],
+       "notes": "",
+       "title": "Photography",
+       "budget": 0,
+       "guests": [],
+       "status": "todo",
+       "vendors": [
+        {
+         "pid": "26352fb7-583e-42f2-bf0d-4e4257254db2",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secxmya7k64m2",
+       "cat": "catering",
+       "kind": "plan",
+       "items": [],
+       "notes": "",
+       "title": "Catering",
+       "budget": 35000,
+       "guests": [],
+       "status": "todo",
+       "vendors": [
+        {
+         "pid": "56478985-e03d-4a39-b029-0ba086522159",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secxmya7k64m3",
+       "cat": "decor",
+       "kind": "plan",
+       "items": [],
+       "notes": "Floor seating, cushions and a swing for photos.",
+       "title": "Decor",
+       "budget": 40000,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "ac64e4ba-75ce-49dd-a3c6-6cc417f321f2",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secxmya7k64m4",
+       "cat": null,
+       "kind": "guests",
+       "items": [],
+       "notes": "",
+       "title": "Guest list",
+       "budget": 0,
+       "guests": [
+        {
+         "name": "Bride's cousins",
+         "rsvp": "yes",
+         "side": "Bride",
+         "count": 14,
+         "phone": ""
+        },
+        {
+         "name": "Neighbours from the colony",
+         "rsvp": "pending",
+         "side": "Family",
+         "count": 10,
+         "phone": ""
+        },
+        {
+         "name": "Priya's office friends",
+         "rsvp": "yes",
+         "side": "Friends",
+         "count": 6,
+         "phone": ""
+        }
+       ],
+       "status": "done",
+       "vendors": [],
+       "expected": 80
+      }
+     ]
+    },
+    {
+     "id": "subxczmw61s9mo",
+     "date": "2027-02-12",
+     "name": "Sangeeth",
+     "time": "19:00",
+     "venue": "Lotus Lawns, Shamshabad",
+     "sections": [
+      {
+       "id": "secst90ztus9mo",
+       "cat": "photography",
+       "kind": "plan",
+       "items": [
+        {
+         "done": true,
+         "text": "Agree the timeline for couple portraits"
+        },
+        {
+         "done": false,
+         "text": "Sign off the photography agreement"
+        }
+       ],
+       "notes": "",
+       "title": "Photography",
+       "budget": 60000,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "dfe23c45-6da2-4085-aa61-cf78bc25bf76",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "sec1t5nvl7s9mo",
+       "cat": "catering",
+       "kind": "plan",
+       "items": [
+        {
+         "done": false,
+         "text": "Confirm the chaat and jalebi counters"
+        }
+       ],
+       "notes": "Around 250 guests. Ask for a jalebi counter.",
+       "title": "Catering",
+       "budget": 87500,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "56478985-e03d-4a39-b029-0ba086522159",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "sec1dkomejs9mo",
+       "cat": "decor",
+       "kind": "plan",
+       "items": [],
+       "notes": "Fairy lights over the lawn, a dance floor and LED backdrop.",
+       "title": "Decor",
+       "budget": 120000,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "2513ed52-2464-41da-be7d-5a201a136bdc",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secbmqzos2s9mo",
+       "cat": "music",
+       "kind": "plan",
+       "items": [
+        {
+         "done": false,
+         "text": "Send song list for the family dance"
+        },
+        {
+         "done": true,
+         "text": "Fix three rehearsal dates"
+        }
+       ],
+       "notes": "",
+       "title": "Music & DJ",
+       "budget": 45000,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "8276365a-64a3-4745-ad14-86ba87f4ecd7",
+         "status": "booked"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secz21xrz4s9mo",
+       "cat": null,
+       "kind": "guests",
+       "items": [],
+       "notes": "",
+       "title": "Guest list",
+       "budget": 0,
+       "guests": [
+        {
+         "name": "Ramesh uncle",
+         "rsvp": "yes",
+         "side": "Bride",
+         "count": 4,
+         "phone": ""
+        },
+        {
+         "name": "Kavya and family",
+         "rsvp": "pending",
+         "side": "Bride",
+         "count": 3,
+         "phone": ""
+        },
+        {
+         "name": "Arjun's college friends",
+         "rsvp": "yes",
+         "side": "Groom",
+         "count": 12,
+         "phone": ""
+        },
+        {
+         "name": "Sharma family",
+         "rsvp": "no",
+         "side": "Groom",
+         "count": 5,
+         "phone": ""
+        },
+        {
+         "name": "Lakshmi aunty and family",
+         "rsvp": "yes",
+         "side": "Bride",
+         "count": 5,
+         "phone": ""
+        },
+        {
+         "name": "Rahul and Sneha",
+         "rsvp": "yes",
+         "side": "Groom",
+         "count": 2,
+         "phone": ""
+        },
+        {
+         "name": "Dance practice group",
+         "rsvp": "yes",
+         "side": "Friends",
+         "count": 9,
+         "phone": ""
+        },
+        {
+         "name": "Venkat mama",
+         "rsvp": "pending",
+         "side": "Bride",
+         "count": 4,
+         "phone": ""
+        },
+        {
+         "name": "Arjun's team from work",
+         "rsvp": "pending",
+         "side": "Work",
+         "count": 8,
+         "phone": ""
+        },
+        {
+         "name": "Iyer family",
+         "rsvp": "yes",
+         "side": "Groom",
+         "count": 4,
+         "phone": ""
+        }
+       ],
+       "status": "doing",
+       "vendors": [],
+       "expected": 250
+      }
+     ]
+    },
+    {
+     "id": "subgzsve7rs9mo",
+     "date": "2027-02-13",
+     "name": "Haldi",
+     "time": "09:00",
+     "venue": "At home",
+     "sections": [
+      {
+       "id": "sec3ysin9ws9mo",
+       "cat": "photography",
+       "kind": "plan",
+       "items": [],
+       "notes": "",
+       "title": "Photography",
+       "budget": 0,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "dfe23c45-6da2-4085-aa61-cf78bc25bf76",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "sec7csmbkhs9mo",
+       "cat": "catering",
+       "kind": "plan",
+       "items": [],
+       "notes": "Simple breakfast for about 60 family members.",
+       "title": "Catering",
+       "budget": 30000,
+       "guests": [],
+       "status": "todo",
+       "vendors": [],
+       "expected": 0
+      },
+      {
+       "id": "sec9hzcywgs9mo",
+       "cat": "decor",
+       "kind": "plan",
+       "items": [
+        {
+         "done": true,
+         "text": "Confirm marigold colour scheme"
+        },
+        {
+         "done": false,
+         "text": "Book floor seating for 60"
+        },
+        {
+         "done": false,
+         "text": "Order turmeric, sandalwood and rose water"
+        }
+       ],
+       "notes": "",
+       "title": "Decor",
+       "budget": 80000,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "ac64e4ba-75ce-49dd-a3c6-6cc417f321f2",
+         "status": "booked"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secnlbgfnws9mo",
+       "cat": null,
+       "kind": "guests",
+       "items": [],
+       "notes": "",
+       "title": "Guest list",
+       "budget": 0,
+       "guests": [
+        {
+         "name": "Close family",
+         "rsvp": "yes",
+         "side": "Family",
+         "count": 40,
+         "phone": ""
+        },
+        {
+         "name": "Bride's friends",
+         "rsvp": "yes",
+         "side": "Friends",
+         "count": 12,
+         "phone": ""
+        }
+       ],
+       "status": "done",
+       "vendors": [],
+       "expected": 60
+      }
+     ]
+    },
+    {
+     "id": "subhplmx3ts9mo",
+     "date": "2027-02-14",
+     "name": "Wedding day",
+     "time": "10:30",
+     "venue": "Lotus Lawns, Shamshabad",
+     "sections": [
+      {
+       "id": "secxmya7k64n6",
+       "cat": "venue",
+       "kind": "plan",
+       "items": [
+        {
+         "done": true,
+         "text": "Pay the venue advance"
+        },
+        {
+         "done": false,
+         "text": "Visit with the decorator"
+        }
+       ],
+       "notes": "Booked from 6 AM to 4 PM, generator backup included.",
+       "title": "Venue",
+       "budget": 300000,
+       "guests": [],
+       "status": "done",
+       "vendors": [
+        {
+         "pid": "5c128c2e-ddd9-4974-8c24-54ef5f289bf9",
+         "status": "booked"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "seckkeuc6fs9mo",
+       "cat": "photography",
+       "kind": "plan",
+       "items": [
+        {
+         "done": false,
+         "text": "Share the family list for group photos"
+        },
+        {
+         "done": false,
+         "text": "Ask Frame Story for a drone quote"
+        }
+       ],
+       "notes": "",
+       "title": "Photography",
+       "budget": 150000,
+       "guests": [],
+       "status": "done",
+       "vendors": [
+        {
+         "pid": "dfe23c45-6da2-4085-aa61-cf78bc25bf76",
+         "status": "booked"
+        },
+        {
+         "pid": "9cce7b74-a2f8-42c5-b947-03db41650c38",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "sec8c9agmxs9mo",
+       "cat": "catering",
+       "kind": "plan",
+       "items": [],
+       "notes": "600 plates. Tasting on 20 Jan.",
+       "title": "Catering",
+       "budget": 390000,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "a3ea7434-57e4-474c-9e09-7965c54ed8d7",
+         "status": "booked"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secntopwl7s9mo",
+       "cat": "decor",
+       "kind": "plan",
+       "items": [
+        {
+         "done": false,
+         "text": "Pick the mandap design from the 3D preview"
+        }
+       ],
+       "notes": "Red and gold mandap with marigold and jasmine.",
+       "title": "Decor",
+       "budget": 250000,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "2513ed52-2464-41da-be7d-5a201a136bdc",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secxmya7k64n7",
+       "cat": "makeup",
+       "kind": "plan",
+       "items": [
+        {
+         "done": false,
+         "text": "Book the trial session"
+        }
+       ],
+       "notes": "",
+       "title": "Bridal makeup",
+       "budget": 35000,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "ceaf2114-b186-45ba-8343-afa157ef66e4",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secxmya7k64n8",
+       "cat": "invites",
+       "kind": "plan",
+       "items": [
+        {
+         "done": true,
+         "text": "Check the spelling of grandparents' names"
+        },
+        {
+         "done": true,
+         "text": "Send the digital invite on WhatsApp"
+        }
+       ],
+       "notes": "600 printed cards in Telugu and English, plus a digital invite.",
+       "title": "Invitations",
+       "budget": 72000,
+       "guests": [],
+       "status": "done",
+       "vendors": [
+        {
+         "pid": "4c653d2c-793e-451a-b50f-b7356d555361",
+         "status": "booked"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secfu8ci1es9mo",
+       "cat": null,
+       "kind": "guests",
+       "items": [],
+       "notes": "",
+       "title": "Guest list",
+       "budget": 0,
+       "guests": [
+        {
+         "name": "Bride's side, all families",
+         "rsvp": "yes",
+         "side": "Bride",
+         "count": 260,
+         "phone": ""
+        },
+        {
+         "name": "Groom's side, all families",
+         "rsvp": "yes",
+         "side": "Groom",
+         "count": 240,
+         "phone": ""
+        },
+        {
+         "name": "Family friends",
+         "rsvp": "pending",
+         "side": "Family",
+         "count": 60,
+         "phone": ""
+        },
+        {
+         "name": "Colleagues",
+         "rsvp": "pending",
+         "side": "Work",
+         "count": 30,
+         "phone": ""
+        }
+       ],
+       "status": "doing",
+       "vendors": [],
+       "expected": 600
+      }
+     ]
+    },
+    {
+     "id": "sub39j9h37s9mo",
+     "date": "2027-02-15",
+     "name": "Reception",
+     "time": "19:30",
+     "venue": "To be decided",
+     "sections": [
+      {
+       "id": "secxmya7k64na",
+       "cat": "venue",
+       "kind": "plan",
+       "items": [
+        {
+         "done": false,
+         "text": "Visit both halls this weekend"
+        }
+       ],
+       "notes": "Comparing two halls. Need parking for 200 cars.",
+       "title": "Venue",
+       "budget": 0,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "31453225-bfb0-4968-a62d-366b79329602",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secjbdx1kvs9mo",
+       "cat": "photography",
+       "kind": "plan",
+       "items": [],
+       "notes": "",
+       "title": "Photography",
+       "budget": 0,
+       "guests": [],
+       "status": "todo",
+       "vendors": [],
+       "expected": 0
+      },
+      {
+       "id": "secynlqqmcs9mo",
+       "cat": "catering",
+       "kind": "plan",
+       "items": [],
+       "notes": "",
+       "title": "Catering",
+       "budget": 260000,
+       "guests": [],
+       "status": "doing",
+       "vendors": [
+        {
+         "pid": "56478985-e03d-4a39-b029-0ba086522159",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secxq9ouf3s9mo",
+       "cat": "decor",
+       "kind": "plan",
+       "items": [],
+       "notes": "",
+       "title": "Decor",
+       "budget": 180000,
+       "guests": [],
+       "status": "todo",
+       "vendors": [
+        {
+         "pid": "2513ed52-2464-41da-be7d-5a201a136bdc",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secxmya7k64n9",
+       "cat": "music",
+       "kind": "plan",
+       "items": [],
+       "notes": "",
+       "title": "Music & DJ",
+       "budget": 0,
+       "guests": [],
+       "status": "todo",
+       "vendors": [
+        {
+         "pid": "26df37ad-d391-4334-8e36-ee34c058d843",
+         "status": "shortlisted"
+        }
+       ],
+       "expected": 0
+      },
+      {
+       "id": "secb198cl4s9mo",
+       "cat": null,
+       "kind": "guests",
+       "items": [],
+       "notes": "",
+       "title": "Guest list",
+       "budget": 0,
+       "guests": [],
+       "status": "todo",
+       "vendors": [],
+       "expected": 500
+      }
+     ]
+    }
+   ],
+   "created_at": "2026-12-29T22:22:16.266742+00:00",
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  }
+ ],
+ "shares": [
+  {
+   "id": "d830735a-0ead-427b-8a13-66dbee5572b7",
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "scope": "arr",
+   "sub": "subxczmw61s9mo",
+   "sec": "secst90ztus9mo",
+   "pid": "dfe23c45-6da2-4085-aa61-cf78bc25bf76",
+   "email": "kiran@example.com",
+   "name": "Kiran",
+   "role": "manage",
+   "by_user": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c",
+   "by_name": "Priya",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "id": "d5470091-9cba-45f3-b942-d6553aebb3ce",
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "scope": "event",
+   "sub": null,
+   "sec": null,
+   "pid": null,
+   "email": "meera@example.com",
+   "name": "Meera",
+   "role": "view",
+   "by_user": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c",
+   "by_name": "Priya",
+   "created_at": "2026-12-29T22:22:16.266742+00:00"
+  }
+ ],
+ "arrangements": [
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subxczmw61s9mo",
+   "sec": "sec1t5nvl7s9mo",
+   "pid": "56478985-e03d-4a39-b029-0ba086522159",
+   "ctx": {
+    "type": "wedding",
+    "venue": "Lotus Lawns, Shamshabad",
+    "status": "shortlisted",
+    "sub_date": "2027-02-12",
+    "sub_name": "Sangeeth",
+    "sub_time": "19:00",
+    "sec_title": "Catering",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {
+    "price": "",
+    "terms": "",
+    "advance": "",
+    "includes": "",
+    "okVendor": false,
+    "okCustomer": false
+   },
+   "updated_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subxczmw61s9mo",
+   "sec": "secbmqzos2s9mo",
+   "pid": "8276365a-64a3-4745-ad14-86ba87f4ecd7",
+   "ctx": {
+    "type": "wedding",
+    "venue": "Lotus Lawns, Shamshabad",
+    "status": "booked",
+    "sub_date": "2027-02-12",
+    "sub_name": "Sangeeth",
+    "sub_time": "19:00",
+    "sec_title": "Music & DJ",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {
+    "price": "",
+    "terms": "",
+    "advance": "",
+    "includes": "",
+    "okVendor": false,
+    "okCustomer": false
+   },
+   "updated_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subgzsve7rs9mo",
+   "sec": "sec9hzcywgs9mo",
+   "pid": "ac64e4ba-75ce-49dd-a3c6-6cc417f321f2",
+   "ctx": {
+    "type": "wedding",
+    "venue": "At home",
+    "status": "booked",
+    "sub_date": "2027-02-13",
+    "sub_name": "Haldi",
+    "sub_time": "09:00",
+    "sec_title": "Decor",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {
+    "price": "",
+    "terms": "",
+    "advance": "",
+    "includes": "",
+    "okVendor": false,
+    "okCustomer": false
+   },
+   "updated_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subhplmx3ts9mo",
+   "sec": "secntopwl7s9mo",
+   "pid": "2513ed52-2464-41da-be7d-5a201a136bdc",
+   "ctx": {
+    "type": "wedding",
+    "venue": "Lotus Lawns, Shamshabad",
+    "status": "shortlisted",
+    "sub_date": "2027-02-14",
+    "sub_name": "Wedding day",
+    "sub_time": "10:30",
+    "sec_title": "Decor",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {
+    "price": "",
+    "terms": "",
+    "advance": "",
+    "includes": "",
+    "okVendor": false,
+    "okCustomer": false
+   },
+   "updated_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "event_id": "38341d80-4568-4757-8d7c-d4681bcab559",
+   "sub": "subolkgdams9mo",
+   "sec": "sec8du4dcks9mo",
+   "pid": "5135958e-8c8b-4655-b3e2-73041d6c5924",
+   "ctx": {
+    "type": "birthday",
+    "venue": "Clubhouse, Whitefield",
+    "status": "shortlisted",
+    "sub_date": "2027-03-20",
+    "sub_name": "Birthday party",
+    "sub_time": "17:00",
+    "sec_title": "Decor",
+    "event_name": "Aarav turns 5",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {
+    "price": "",
+    "terms": "",
+    "advance": "",
+    "includes": "",
+    "okVendor": false,
+    "okCustomer": false
+   },
+   "updated_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subxczmw61s9mo",
+   "sec": "secst90ztus9mo",
+   "pid": "dfe23c45-6da2-4085-aa61-cf78bc25bf76",
+   "ctx": {
+    "type": "wedding",
+    "venue": "Lotus Lawns, Shamshabad",
+    "status": "shortlisted",
+    "sub_date": "2027-02-12",
+    "sub_name": "Sangeeth",
+    "sub_time": "19:00",
+    "sec_title": "Photography",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {
+    "poses": "Couple entry under the flower arch\nFamily dance performances from the side of the stage\nGroup photo with Arjun's college friends",
+    "style": "Mostly candid, with a few traditional family groups",
+    "costumes": "Priya: teal lehenga. Arjun: ivory kurta with a teal stole. Bride's side in shades of pink.",
+    "timeline": "Arrive by 5:30 PM for couple portraits before guests come. Family dances start at 8 PM.",
+    "locations": "Flower arch at the lawn entrance at sunset\nStage backdrop\nFairy-light walkway near the dining area"
+   },
+   "list": [
+    {
+     "done": true,
+     "text": "Couple portraits at sunset"
+    },
+    {
+     "done": false,
+     "text": "Every family dance performance"
+    },
+    {
+     "done": false,
+     "text": "Grandparents with the couple"
+    }
+   ],
+   "refs": [],
+   "deal": {
+    "price": "60000",
+    "terms": "Balance due when the gallery is delivered",
+    "advance": "20000",
+    "includes": "Two photographers, 600+ edited photos, online gallery in three weeks",
+    "okVendor": true,
+    "okCustomer": false
+   },
+   "updated_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subhplmx3ts9mo",
+   "sec": "sec8c9agmxs9mo",
+   "pid": "a3ea7434-57e4-474c-9e09-7965c54ed8d7",
+   "ctx": {
+    "type": "wedding",
+    "venue": "Lotus Lawns, Shamshabad",
+    "status": "booked",
+    "sub_date": "2027-02-14",
+    "sub_name": "Wedding day",
+    "sub_time": "10:30",
+    "sec_title": "Catering",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {
+    "area": "Dining hall with 300 seats, two buffet lines, water and hand-wash area near the exit",
+    "style": "Banana leaf for elders, buffet for everyone else",
+    "people": "600 guests for lunch",
+    "dietary": "40 Jain plates with no onion or garlic",
+    "timeline": "Lunch from 12:30 PM, after the muhurtham"
+   },
+   "list": [
+    {
+     "done": true,
+     "text": "Pulihora"
+    },
+    {
+     "done": true,
+     "text": "Gongura pachadi"
+    },
+    {
+     "done": true,
+     "text": "Bendakaya fry"
+    },
+    {
+     "done": true,
+     "text": "Sambar and rasam"
+    },
+    {
+     "done": false,
+     "text": "Double ka meetha"
+    },
+    {
+     "done": false,
+     "text": "Paan counter"
+    }
+   ],
+   "refs": [],
+   "deal": {
+    "price": "390000",
+    "terms": "Final head count 5 days before the wedding",
+    "advance": "100000",
+    "includes": "600 plates, serving staff, banana leaves and drinking water",
+    "okVendor": true,
+    "okCustomer": true
+   },
+   "updated_at": "2026-12-29T22:22:16.266742+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subxmya7k64m0",
+   "sec": "secxmya7k64m5",
+   "pid": "e90f5099-9ecb-49a2-bd69-de3da53e91d7",
+   "ctx": {
+    "type": "wedding",
+    "venue": "At home, Banjara Hills",
+    "status": "booked",
+    "sub_date": "2027-02-11",
+    "sub_name": "Mehendi",
+    "sub_time": "16:00",
+    "sec_title": "Mehendi artist",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subxmya7k64m0",
+   "sec": "secxmya7k64m1",
+   "pid": "26352fb7-583e-42f2-bf0d-4e4257254db2",
+   "ctx": {
+    "type": "wedding",
+    "venue": "At home, Banjara Hills",
+    "status": "shortlisted",
+    "sub_date": "2027-02-11",
+    "sub_name": "Mehendi",
+    "sub_time": "16:00",
+    "sec_title": "Photography",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subxmya7k64m0",
+   "sec": "secxmya7k64m2",
+   "pid": "56478985-e03d-4a39-b029-0ba086522159",
+   "ctx": {
+    "type": "wedding",
+    "venue": "At home, Banjara Hills",
+    "status": "shortlisted",
+    "sub_date": "2027-02-11",
+    "sub_name": "Mehendi",
+    "sub_time": "16:00",
+    "sec_title": "Catering",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subxmya7k64m0",
+   "sec": "secxmya7k64m3",
+   "pid": "ac64e4ba-75ce-49dd-a3c6-6cc417f321f2",
+   "ctx": {
+    "type": "wedding",
+    "venue": "At home, Banjara Hills",
+    "status": "shortlisted",
+    "sub_date": "2027-02-11",
+    "sub_name": "Mehendi",
+    "sub_time": "16:00",
+    "sec_title": "Decor",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subxczmw61s9mo",
+   "sec": "sec1dkomejs9mo",
+   "pid": "2513ed52-2464-41da-be7d-5a201a136bdc",
+   "ctx": {
+    "type": "wedding",
+    "venue": "Lotus Lawns, Shamshabad",
+    "status": "shortlisted",
+    "sub_date": "2027-02-12",
+    "sub_name": "Sangeeth",
+    "sub_time": "19:00",
+    "sec_title": "Decor",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subgzsve7rs9mo",
+   "sec": "sec3ysin9ws9mo",
+   "pid": "dfe23c45-6da2-4085-aa61-cf78bc25bf76",
+   "ctx": {
+    "type": "wedding",
+    "venue": "At home",
+    "status": "shortlisted",
+    "sub_date": "2027-02-13",
+    "sub_name": "Haldi",
+    "sub_time": "09:00",
+    "sec_title": "Photography",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subhplmx3ts9mo",
+   "sec": "secxmya7k64n6",
+   "pid": "5c128c2e-ddd9-4974-8c24-54ef5f289bf9",
+   "ctx": {
+    "type": "wedding",
+    "venue": "Lotus Lawns, Shamshabad",
+    "status": "booked",
+    "sub_date": "2027-02-14",
+    "sub_name": "Wedding day",
+    "sub_time": "10:30",
+    "sec_title": "Venue",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subhplmx3ts9mo",
+   "sec": "seckkeuc6fs9mo",
+   "pid": "dfe23c45-6da2-4085-aa61-cf78bc25bf76",
+   "ctx": {
+    "type": "wedding",
+    "venue": "Lotus Lawns, Shamshabad",
+    "status": "booked",
+    "sub_date": "2027-02-14",
+    "sub_name": "Wedding day",
+    "sub_time": "10:30",
+    "sec_title": "Photography",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subhplmx3ts9mo",
+   "sec": "seckkeuc6fs9mo",
+   "pid": "9cce7b74-a2f8-42c5-b947-03db41650c38",
+   "ctx": {
+    "type": "wedding",
+    "venue": "Lotus Lawns, Shamshabad",
+    "status": "shortlisted",
+    "sub_date": "2027-02-14",
+    "sub_name": "Wedding day",
+    "sub_time": "10:30",
+    "sec_title": "Photography",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subhplmx3ts9mo",
+   "sec": "secxmya7k64n7",
+   "pid": "ceaf2114-b186-45ba-8343-afa157ef66e4",
+   "ctx": {
+    "type": "wedding",
+    "venue": "Lotus Lawns, Shamshabad",
+    "status": "shortlisted",
+    "sub_date": "2027-02-14",
+    "sub_name": "Wedding day",
+    "sub_time": "10:30",
+    "sec_title": "Bridal makeup",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subhplmx3ts9mo",
+   "sec": "secxmya7k64n8",
+   "pid": "4c653d2c-793e-451a-b50f-b7356d555361",
+   "ctx": {
+    "type": "wedding",
+    "venue": "Lotus Lawns, Shamshabad",
+    "status": "booked",
+    "sub_date": "2027-02-14",
+    "sub_name": "Wedding day",
+    "sub_time": "10:30",
+    "sec_title": "Invitations",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "sub39j9h37s9mo",
+   "sec": "secxmya7k64na",
+   "pid": "31453225-bfb0-4968-a62d-366b79329602",
+   "ctx": {
+    "type": "wedding",
+    "venue": "To be decided",
+    "status": "shortlisted",
+    "sub_date": "2027-02-15",
+    "sub_name": "Reception",
+    "sub_time": "19:30",
+    "sec_title": "Venue",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "sub39j9h37s9mo",
+   "sec": "secynlqqmcs9mo",
+   "pid": "56478985-e03d-4a39-b029-0ba086522159",
+   "ctx": {
+    "type": "wedding",
+    "venue": "To be decided",
+    "status": "shortlisted",
+    "sub_date": "2027-02-15",
+    "sub_name": "Reception",
+    "sub_time": "19:30",
+    "sec_title": "Catering",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "sub39j9h37s9mo",
+   "sec": "secxq9ouf3s9mo",
+   "pid": "2513ed52-2464-41da-be7d-5a201a136bdc",
+   "ctx": {
+    "type": "wedding",
+    "venue": "To be decided",
+    "status": "shortlisted",
+    "sub_date": "2027-02-15",
+    "sub_name": "Reception",
+    "sub_time": "19:30",
+    "sec_title": "Decor",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  },
+  {
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "sub39j9h37s9mo",
+   "sec": "secxmya7k64n9",
+   "pid": "26df37ad-d391-4334-8e36-ee34c058d843",
+   "ctx": {
+    "type": "wedding",
+    "venue": "To be decided",
+    "status": "shortlisted",
+    "sub_date": "2027-02-15",
+    "sub_name": "Reception",
+    "sub_time": "19:30",
+    "sec_title": "Music & DJ",
+    "event_name": "Priya & Arjun's wedding",
+    "owner_name": "Priya",
+    "customer_id": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c"
+   },
+   "brief": {},
+   "list": [],
+   "refs": [],
+   "deal": {},
+   "updated_at": "2026-12-30T14:07:13.726688+00:00"
+  }
+ ],
+ "messages": [
+  {
+   "id": "ac30e4a2-6df5-41b7-a662-8f7e45e2ceea",
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subxczmw61s9mo",
+   "sec": "secst90ztus9mo",
+   "pid": "dfe23c45-6da2-4085-aa61-cf78bc25bf76",
+   "by_side": "customer",
+   "name": "Priya",
+   "body": "Hi Ravi, I've added our pose ideas and the spots we like. Could you take a look?",
+   "author": "08a2e0c2-93c7-4eed-a4aa-cd967ad5c81c",
+   "at": "2026-12-20T06:30:00+00:00"
+  },
+  {
+   "id": "faa2a5e2-f646-44b7-a4a3-a82131b3577c",
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subxczmw61s9mo",
+   "sec": "secst90ztus9mo",
+   "pid": "dfe23c45-6da2-4085-aa61-cf78bc25bf76",
+   "by_side": "vendor",
+   "name": "Ravi",
+   "body": "Thanks Priya. Sunset is early that day, so let's start portraits at 5:45. I'll bring a second photographer for the dances.",
+   "author": "cc0a398a-cf4f-42dd-8ec2-ec5c1c8bf7fd",
+   "at": "2026-12-20T08:00:00+00:00"
+  },
+  {
+   "id": "2cefc486-875f-4374-ac0b-bdf4fa14476f",
+   "event_id": "a43215fb-94fd-4df0-afb1-2adfdabbf06a",
+   "sub": "subhplmx3ts9mo",
+   "sec": "sec8c9agmxs9mo",
+   "pid": "a3ea7434-57e4-474c-9e09-7965c54ed8d7",
+   "by_side": "vendor",
+   "name": "Lakshmi",
+   "body": "Tasting is set for 20 January at our Kukatpally kitchen. Bring up to four people.",
+   "author": "d42c2d3f-55bf-4e45-8e24-afeed3275fcb",
+   "at": "2026-12-21T06:30:00+00:00"
+  }
+ ]
+}

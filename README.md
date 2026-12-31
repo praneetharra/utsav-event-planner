@@ -11,6 +11,9 @@ The product name, tagline and footer credit live in one file, `brand.js` (`windo
 - Pictures: 12 photo-style images made with ElevenLabs (Seedream 5 Pro) live in `img/` and show everywhere, the claude.ai preview included: mandap, haldi, mehendi, sangeeth, reception, feast, decor, stage, venue, invitations, birthday and photographer. They are generated, not photos of real events or people. Extra free Unsplash photos (Unsplash License, ids in `data.js` `PH`) fill galleries on the hosted site only. `art.js` draws an illustration under every picture, which shows if an image can't load.
 - Layout: sidebar on desktop, top bar and bottom tabs on phones.
 
+## Phone app
+A Flutter app for iOS and Android lives in [`mobile/`](mobile/README.md). It uses the same Supabase project, accounts and demo logins as this site, and GitHub builds an installable Android APK on every change (Actions tab, **Mobile app** workflow).
+
 ## Stack
 Plain HTML, CSS and JavaScript with no build step, so any later stage can pick it up as is.
 
